@@ -15,9 +15,9 @@ hide:
 A .NET product family for building, running and operating **IEEE 1516-2025 (HLA 4)** federations: a federate SDK, a
 full-capability RTI server, and host tools to operate it — all speaking the standard HLA 4 Federate Protocol.
 
-[Get started](#getting-started){ .md-button .md-button--primary }
+[Get started](#where-to-start){ .md-button .md-button--primary }
 [Read the manuals](manuals/index.md){ .md-button }
-[NuGet packages](https://www.nuget.org/packages?q=Fora.Rti+Fora.Client){ .md-button }
+[Browse packages](#packages){ .md-button }
 
 <div class="fora-badges"><span>IEEE 1516-2025 / HLA 4</span><span>.NET 10</span><span>Federate Protocol</span><span>Apache-2.0</span></div>
 
@@ -25,6 +25,19 @@ full-capability RTI server, and host tools to operate it — all speaking the st
 <div class="fora-hero__logo"><img src="assets/images/fora-logo.png" alt="Fora logo"></div>
 <div class="fora-hero__feedback-row"><a class="fora-hero__feedback" href="https://sites.google.com/view/okantopcu/contact" target="_blank" rel="noopener" title="Questions, issues or ideas? Get in touch."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 14H5.17L4 17.17V4h16z"/></svg>Feedback</a><a class="fora-hero__feedback fora-hero__sponsor" href="https://github.com/sponsors/otopcu" target="_blank" rel="noopener" title="Fora is free. Support its development on GitHub Sponsors."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53L12 21.35z"/></svg>Sponsor</a></div>
 </div>
+
+<span id="user-manuals"></span>
+
+## Where to start
+
+| I want to | Start with |
+| :--- | :--- |
+| Run an RTI locally or open a terminal dashboard | [`Fora.Rti.Console` (`fora-console`)](manuals/console-user-manual.md#starting-console) |
+| Build a .NET HLA federate | [`Fora.Client`](manuals/fora-client-programmers-manual.md#install) |
+| Run a headless RTI server | [`Fora.Rti`](manuals/server-user-manual.md#1-quick-start) |
+| Script health checks, logs or snapshots | [`Fora.Rti.Admin` (`fora-admin`)](manuals/admin-tool-user-manual.md#quick-start) |
+| Build a custom RTI dashboard or management tool | [`Fora.Rti.Admin.Client`](manuals/admin-client-programmers-manual.md#install) |
+| Record or analyze a federation run | [`Fora.Telemetry`](manuals/fora-telemetry/index.md) |
 
 ## Highlights
 
@@ -54,74 +67,19 @@ full-capability RTI server, and host tools to operate it — all speaking the st
 
     ---
 
-    Federates survive dropped connections: the session resumes and missed messages are replayed.
+    Federates survive dropped connections: the client can resume the session within its reconnect deadline, and retained messages are replayed.
 
 -   :material-cloud-check-outline:{ .lg .middle } **Ready to host**
 
     ---
 
-    Headless server, Docker-ready, health and admin endpoints, TLS and HLA authorization.
+    Headless server with separate liveness and FP readiness probes, session diagnostics, TLS and HLA authorization.
 
 -   :material-chart-timeline-variant:{ .lg .middle } **Research-friendly**
 
     ---
 
     Built-in telemetry for measuring encoding, routing and delivery costs across federates and the RTI.
-
-</div>
-
-## User Manuals
-
-<div class="grid cards" markdown>
-
--   :material-server:{ .lg .middle } **Fora.Rti.Server User Manual**
-
-    ---
-
-    Run and configure the RTI: quick start, connecting federates, settings, security, Docker and troubleshooting.
-
-    [:octicons-arrow-right-24: Read the manual](manuals/server-user-manual.md)
-
--   :material-code-braces:{ .lg .middle } **Fora.Client Programmer's Manual**
-
-    ---
-
-    Build .NET federates: connect, join, callbacks, publish/subscribe, updates, interactions, DDM, time and
-    shutdown.
-
-    [:octicons-arrow-right-24: Read the manual](manuals/fora-client-programmers-manual.md)
-
--   :material-chart-timeline-variant:{ .lg .middle } **Fora.Telemetry Programming Guide**
-
-    ---
-
-    Record measurements in your federate, summarize class costs and trace a send to its receivers.
-
-    [:octicons-arrow-right-24: Read the guide](manuals/fora-telemetry/index.md)
-
--   :material-monitor-dashboard:{ .lg .middle } **Fora.Rti.Console User Manual**
-
-    ---
-
-    Run the RTI with a live terminal dashboard, or attach to a running server.
-
-    [:octicons-arrow-right-24: Read the manual](manuals/console-user-manual.md)
-
--   :material-console:{ .lg .middle } **Fora.Rti.Admin User Manual**
-
-    ---
-
-    Health checks, logs, snapshots and JSON output for scripts, CI and remote management.
-
-    [:octicons-arrow-right-24: Read the manual](manuals/admin-tool-user-manual.md)
-
--   :material-tools:{ .lg .middle } **Fora.Rti.Admin.Client Programmer's Manual**
-
-    ---
-
-    Build your own RTI dashboards, monitors and automation on the admin API.
-
-    [:octicons-arrow-right-24: Read the manual](manuals/admin-client-programmers-manual.md)
 
 </div>
 
@@ -200,21 +158,34 @@ full-capability RTI server, and host tools to operate it — all speaking the st
 
 </div>
 
+### Libraries
+
+NuGet restores these libraries with the packages that depend on them. Reference one directly when your project needs its API.
+
+| Library | Direct use |
+| :--- | :--- |
+| [`Fora.Abstractions`](https://www.nuget.org/packages/Fora.Abstractions) | Implement or mock the federate interfaces. |
+| [`Fora.Core`](https://www.nuget.org/packages/Fora.Core) | Load FOM modules or reuse FP framing and sessions. |
+| [`Fora.Encoding`](https://www.nuget.org/packages/Fora.Encoding) | Encode and decode HLA attribute and parameter values. |
+| [`Fora.Protocol`](https://www.nuget.org/packages/Fora.Protocol) | Read or write FP Protobuf message payloads in tools and tests. |
+| [`Fora.Rti.Admin.Abstractions`](https://www.nuget.org/packages/Fora.Rti.Admin.Abstractions) | Implement or mock the admin interfaces. |
+| [`Fora.Rti.Core`](https://www.nuget.org/packages/Fora.Rti.Core) | Embed the RTI engine in a custom host or test harness. |
+
 ## Getting Started
 
 Install the packages that match your role in the HLA workflow:
 
 <pre><code class="language-powershell"># Build a federate
-dotnet add package Fora.Client --version 20261004.0.0
+dotnet add package Fora.Client --version 20261123.0.0
 
 # Run the RTI with a live dashboard
-dotnet tool install -g Fora.Rti.Console --version 20261004.0.0
+dotnet tool install -g Fora.Rti.Console --version 20261123.0.0
 
 # Administer a running RTI
-dotnet tool install -g Fora.Rti.Admin --version 20261004.0.0
+dotnet tool install -g Fora.Rti.Admin --version 20261123.0.0
 
 # Host the RTI server
-dotnet add package Fora.Rti --version 20261004.0.0
+dotnet add package Fora.Rti --version 20261123.0.0
 </code></pre>
 
 Then connect a federate to the RTI (`fora-console` starts one on `localhost:15164`):
